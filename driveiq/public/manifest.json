@@ -1,0 +1,26 @@
+{
+  "name": "India Car Advisor",
+  "short_name": "CarAdvisor",
+  "description": "60fps Indian car recommendation engine, trade-in calculator & 5-year ownership cost lab covering 153 cars.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0D14",
+  "theme_color": "#0A0D14",
+  "categories": ["automotive", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
