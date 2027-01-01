@@ -1,0 +1,26 @@
+{
+  "name": "Auric — Credit Card Optimizer",
+  "short_name": "Auric",
+  "description": "Live credit card reward optimization, cap-overflow modeling, automated bank terms sync, 3D tactile wallet inspection, and AI statement OCR.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#09090B",
+  "background_color": "#09090B",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,11 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { RefreshCw } from "lucide-react";
+import { Download, RefreshCw } from "lucide-react";
 import { formatRelativeTime } from "@/lib/cards/catalog";
 import { SPRING_SNAPPY } from "@/lib/motion";
 import type { CurrencyCode, FxRatePayload, RegionFilter } from "@/lib/types";
+
+interface BeforeInstallPromptEvent extends Event {
+  readonly platforms: string[];
+  readonly userChoice: Promise<{
+    outcome: "accepted" | "dismissed";
+    platform: string;
+  }>;
+  prompt(): Promise<void>;
+}
 
 export type ActiveTab = "optimizer" | "wallet" | "statement" | "portfolio";
 
@@ -41,6 +50,50 @@ export function AppHeader({
   isSyncing,
   onOpenSyncModal,
 }: AppHeaderProps) {
+  const [installPrompt, setInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone ===
+        true;
+    if (standalone) {
+      setIsInstalled(true);
+      return;
+    }
+
+    const handleBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as BeforeInstallPromptEvent);
+    };
+
+    const handleAppInstalled = () => {
+      setInstallPrompt(null);
+      setIsInstalled(true);
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+    window.addEventListener("appinstalled", handleAppInstalled);
+
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  async function handleInstallClick() {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === "accepted") {
+      setInstallPrompt(null);
+    }
+  }
+
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -99,7 +152,7 @@ export function AppHeader({
           })}
         </nav>
 
-        {/* Right Controls: Region, Currency, Live Sync Badge */}
+        {/* Right Controls: Region, Currency, Install App, Live Sync Badge */}
         <div className="flex items-center gap-2">
           {/* Region filter */}
           <div className="hidden items-center rounded-full border border-white/10 bg-elevated/70 p-0.5 md:flex">
@@ -157,6 +210,23 @@ export function AppHeader({
               );
             })}
           </div>
+
+          {/* Sleek PWA Install App Button (shown when beforeinstallprompt is available) */}
+          {!isInstalled && installPrompt && (
+            <motion.button
+              id="pwa-install-btn"
+              type="button"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={SPRING_SNAPPY}
+              onClick={() => void handleInstallClick()}
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-200/35 bg-amber-200/10 px-3 py-1.5 text-[11px] font-medium text-champagne transition-colors hover:border-amber-200/55 hover:bg-amber-200/15"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Install App</span>
+              <span className="sm:hidden">Install</span>
+            </motion.button>
+          )}
 
           {/* Live Sync Pulse Badge */}
           <button

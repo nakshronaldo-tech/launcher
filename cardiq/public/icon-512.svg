@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg512" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221C12"/>
+      <stop offset="52%" stop-color="#0E0E11"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="gold512" x1="128" y1="100" x2="384" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EBC6"/>
+      <stop offset="48%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A721A"/>
+    </linearGradient>
+    <radialGradient id="glow512" cx="256" cy="256" r="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg512)"/>
+  <rect x="10" y="10" width="492" height="492" rx="106" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="4"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow512)"/>
+  <path d="M256 96L400 256L256 416L112 256L256 96Z" stroke="url(#gold512)" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M256 164L338 256L256 348L174 256L256 164Z" stroke="#F7EBC6" stroke-opacity="0.32" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="30" fill="url(#gold512)"/>
+</svg>
